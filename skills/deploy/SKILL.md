@@ -11,6 +11,16 @@ allowed-tools: Bash, Read, Write, Glob, Grep, Edit, AskUserQuestion
 > newer Reboot is available, the [upgrade skill](../upgrade/SKILL.md)
 > says how and when to react.
 
+> **Plugin tools:** the plugin's pinned tools (`rbt`, `uv`, `uvx`,
+> `node`, `npm`, `envoy`, `cloudflared`, `portless`,
+> `mcpjam-inspector`) are in `../../bin` relative to this file. If
+> that directory is not the first entry on PATH, put it first in
+> every command, for example `PATH="<plugin>/bin:$PATH" rbt dev run`.
+> Calling `<plugin>/bin/rbt` alone is not enough, because
+> `rbt dev run` looks up `envoy` and `npm` on PATH. Under Codex on
+> Linux, ask to run `rbt` commands outside the sandbox; inside it they
+> hang (openai/codex#24933).
+
 Take an existing, working Reboot app and put it on the internet with
 `rbt cloud up`. **One container does all of it:** the backend runs on
 **Reboot Cloud**, and the same backend serves the app's built
@@ -23,8 +33,7 @@ no `allowed_origins` to keep in sync and no cross-site cookie to lose.
 
 > This skill **deploys** an app; it does not build or modify one
 > beyond production configuration. To build, see the
-> [`mcp-app` skill](../mcp-app/SKILL.md) and the
-> [web-app skill](../web-app/SKILL.md); to run locally, see the
+> [`app` skill](../app/SKILL.md); to run locally, see the
 > [run skill](../run/SKILL.md).
 
 ## When to Use
@@ -67,7 +76,7 @@ Checks that commonly bite on first deploy:
 
 - **A real OAuth provider.** `Development()` is dev-only; the
   `prod=` provider must be set
-  (`mcp-app/references/auth-oauth-providers.md` has the
+  (`python/references/auth-oauth-providers.md` has the
   per-provider details, including registering the backend's
   `https://<application-id>.<cell>.rbt.cloud:9991/__/oauth/callback`
   redirect URI with the IdP once the URL is known).
