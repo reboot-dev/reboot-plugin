@@ -27,7 +27,7 @@ my-app/
     api.py
 ```
 
-**Correct (canonical layout, the one the `web-app` and `mcp-app` skills build on):**
+**Correct (canonical layout, the one the app skill builds on):**
 
 ```
 my-app/
@@ -46,7 +46,7 @@ my-app/
   tests/                 # see `testing-project-setup.md`
     <capability>.feature
     <name>_test.py
-  frontend/              # see the `web-app` and `mcp-app` skills
+  frontend/              # see the frontend skill
     api/                 # rbt generate --react output
     web/                 # the browser SPA, if the app has one
     mcp/<ui-name>/       # the MCP Apps, if the app has any
@@ -66,12 +66,12 @@ name = "my-app"
 version = "0.1.0"
 requires-python = ">= 3.10"
 dependencies = [
-    "reboot==1.7.2",
+    "reboot==1.8.0",
 ]
 
 [dependency-groups]
 dev = [
-    "reboot[dev]==1.7.2",
+    "reboot[dev]==1.8.0",
     "mypy==1.18.1",
     "pytest>=7.4.2",
     "types-protobuf>=4.24.0.20240129",
@@ -84,7 +84,7 @@ start without it (`rbt dev run` warns). An application packaged for
 `rbt serve` installs plain `reboot` and carries none of it.
 
 An LLM provider SDK for `reboot.agents` also comes as an extra of
-`reboot` (`reboot[anthropic]==1.7.2` in `dependencies`), so it resolves
+`reboot` (`reboot[anthropic]==1.8.0` in `dependencies`), so it resolves
 at the version that works with the Pydantic AI release `reboot` pins;
 see `agent-pydantic-ai.md`.
 
@@ -108,7 +108,7 @@ Create a project-root `.gitignore` when scaffolding the project.
 Reboot projects produce artifacts that must never be committed:
 `rbt dev run` persists application state under `.rbt/`, `rbt generate` output is recreated from the API definitions on every run,
 `.env` holds secrets (see `lifecycle-secrets.md`), and running the
-tests records every browser scenario (see `testing-web-app.md`).
+tests records every browser scenario (see `frontend/references/testing-web-app.md`).
 
 ```gitignore
 # Reboot dev-server state.

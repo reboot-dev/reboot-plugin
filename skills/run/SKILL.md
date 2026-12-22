@@ -11,6 +11,16 @@ allowed-tools: Bash, Read, Write, Glob, Grep, Edit, AskUserQuestion
 > newer Reboot is available, the [upgrade skill](../upgrade/SKILL.md)
 > says how and when to react.
 
+> **Plugin tools:** the plugin's pinned tools (`rbt`, `uv`, `uvx`,
+> `node`, `npm`, `envoy`, `cloudflared`, `portless`,
+> `mcpjam-inspector`) are in `../../bin` relative to this file. If
+> that directory is not the first entry on PATH, put it first in
+> every command, for example `PATH="<plugin>/bin:$PATH" rbt dev run`.
+> Calling `<plugin>/bin/rbt` alone is not enough, because
+> `rbt dev run` looks up `envoy` and `npm` on PATH. Under Codex on
+> Linux, ask to run `rbt` commands outside the sandbox; inside it they
+> hang (openai/codex#24933).
+
 Bring an existing Reboot application up locally. This skill is the
 single canonical "start the app" procedure: it figures out what
 kind of app the project is, makes sure dependencies and secrets are
@@ -22,9 +32,9 @@ session, where no processes and no exported environment survive
 from last time.
 
 > This skill **runs** an app; it does not build or modify one. To
-> build, see the [`mcp-app` skill](../mcp-app/SKILL.md) and the
-> [web-app skill](../web-app/SKILL.md) — those skills defer here for
-> their "run the app" step.
+> build, see the [`app` skill](../app/SKILL.md) — its
+> [Step-by-Step Build Flow](../app/SKILL.md#step-by-step-build-flow)
+> defers here to run the app.
 
 ## Step 1 — Locate the project
 
@@ -315,8 +325,11 @@ Confirm every process is up from its logs, then give the user:
 - the application's own inspect-page URL (and that `rbt inspect`
   inspects the same state from the CLI — see the
   [inspect skill](../inspect/SKILL.md));
-- for an MCP App — the setup-wizard URL (`http://localhost:9991`,
-  already opened for them, for connecting an MCP client) and a
+- for an MCP App — the setup wizard, not the `/mcp` URL: the
+  backend serves it at its root (`https://<app>.localhost` under
+  portless, else `http://localhost:9991`), already opened for them
+  once at first startup; it is the page that connects an MCP client
+  (Claude, ChatGPT, MCPJam, …) and completes OAuth. Add a
   first prompt to try (e.g. "Create a new todo list and show it to
   me"). Don't hand over an MCPJam URL — MCPJam isn't running, and
   only starts if the user picks it in the wizard (see the on-demand

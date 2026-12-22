@@ -11,6 +11,16 @@ allowed-tools: Bash, Read, Write, Glob, Grep, Edit
 > newer Reboot is available, the [upgrade skill](../upgrade/SKILL.md)
 > says how and when to react.
 
+> **Plugin tools:** the plugin's pinned tools (`rbt`, `uv`, `uvx`,
+> `node`, `npm`, `envoy`, `cloudflared`, `portless`,
+> `mcpjam-inspector`) are in `../../bin` relative to this file. If
+> that directory is not the first entry on PATH, put it first in
+> every command, for example `PATH="<plugin>/bin:$PATH" rbt dev run`.
+> Calling `<plugin>/bin/rbt` alone is not enough, because
+> `rbt dev run` looks up `envoy` and `npm` on PATH. Under Codex on
+> Linux, ask to run `rbt` commands outside the sandbox; inside it they
+> hang (openai/codex#24933).
+
 The developer dashboard is a browser page, served by
 `rbt dashboard`, that shows a Reboot application's API (the Models
 page), its features as the `.feature` files under `tests/`
@@ -23,8 +33,8 @@ written — which is exactly when to start it: bring the dashboard up
 early in a build and the developer watches the API take shape while
 you write it.
 
-Use this skill when a build flow directs you here (the `mcp-app`
-and `web-app` skills do, right before the API is written) or when
+Use this skill when a build flow directs you here (the app
+skill's build does, right before the API is written) or when
 the user asks for the dashboard while an app is being built.
 
 > This skill **starts the dashboard**, nothing else. It does not run

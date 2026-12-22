@@ -7,8 +7,8 @@ tags: react, app-tsx, pop-out, deep-link, openLink, state_id, useMcpApp, dual-fr
 
 ## Pop-out button — deep-linking an MCP App widget to your web app
 
-When the same backend also serves a standalone web app (see the
-`web-app` skill), an MCP App widget can offer a "pop out into the
+When the same backend also serves a standalone web app (see
+`react-client.md`), an MCP App widget can offer a "pop out into the
 web app" button that opens the **same entity** in a full browser
 tab. Two facts make this work:
 
@@ -72,11 +72,12 @@ export const ClickerApp = () => {
 
 The web app reads the query param on load and shows just that
 entity — e.g. `?counter=<id>` selects a single-counter view via
-`useCounter({ id })`. Because both frontends share the
-`oauth=...`-driven session (the `rbt_session` cookie), a user
-signed in to the MCP host is already signed in when the tab opens.
-The entity's authorizer still applies, so the deep-linked entity
-must be one the signed-in user is allowed to read.
+`useCounter({ id })`. The web app's session (the `rbt_session`
+cookie) is separate from the MCP host's, so a user who has never
+signed in to the web app in this browser is asked to sign in when
+the tab opens; the same upstream identity resolves to the same
+`User`. The entity's authorizer still applies, so the deep-linked
+entity must be one the signed-in user is allowed to read.
 
 ### Notes
 
